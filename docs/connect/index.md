@@ -58,6 +58,19 @@ CrateDB drivers and adapters for supported programming languages, frameworks, an
 :padding: 0
 
 ::::{grid-item-card}
+:link: connect-adbc
+:link-type: ref
+:link-alt: Connect to CrateDB using ADBC
+:class-body: sd-fs-1 sd-text-center
+:class-footer: sd-fs-5 sd-font-weight-bold
+```{image} /_assets/icon/adbc-logo.svg
+:height: 50px
+```
++++
+Any (ADBC)
+::::
+
+::::{grid-item-card}
 :link: connect-odbc
 :link-type: ref
 :class-body: sd-fs-1 sd-text-center
@@ -357,6 +370,7 @@ testing/index
 :maxdepth: 1
 :hidden:
 
+adbc/index
 csharp/index
 elixir/index
 erlang/index
