@@ -70,7 +70,7 @@ repositories {
 
 dependencies {
     runtimeOnly("org.postgresql:postgresql:42.7.8")
-    // runtimeOnly("io.crate:crate-jdbc:2.7.0")
+    // runtimeOnly("io.crate:crate-jdbc:2.8.0")
 }
 
 java {

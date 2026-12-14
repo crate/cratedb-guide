@@ -120,7 +120,7 @@ other tweaks. Ignores the `ROLLBACK` statement and the `hstore` and
 `jsonb` extensions.
 ```
 ```{sd-item}
-[![](https://img.shields.io/maven-central/v/io.crate/crate-jdbc?label=latest)](https://github.com/crate/pgjdbc)
+[![](https://img.shields.io/maven-central/v/io.crate/crate-jdbc?label=latest)](https://github.com/crate/crate-jdbc)
 ```
 :::
 

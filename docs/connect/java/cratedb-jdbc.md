@@ -33,7 +33,8 @@ transaction handling, metadata, etc.). More information about the
 differences between pgJDBC and the Crate JDBC driver can be found in
 the [documentation](https://cratedb.com/docs/jdbc/).
 
-CrateDB JDBC needs Java >= 11.
+CrateDB JDBC needs Java >= 11 and CrateDB >= 6.0.
+For CrateDB 5.x, use version 2.7.0.
 :::
 
 :::{rubric} Synopsis
@@ -100,20 +101,20 @@ Navigate to the CrateDB JDBC Driver installation page.
 :::
 
 :::{card}
-:link: https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.7.0/crate-jdbc-standalone-2.7.0.jar
+:link: https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.8.0/crate-jdbc-standalone-2.8.0.jar
 :link-type: url
 {material-regular}`download;2em`
-Directly download the recommended `crate-jdbc-standalone-2.7.0.jar`.
+Directly download the recommended `crate-jdbc-standalone-2.8.0.jar`.
 :::
 
 :::{card} Linux / macOS
 ```shell
-wget https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.7.0/crate-jdbc-standalone-2.7.0.jar
+wget https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.8.0/crate-jdbc-standalone-2.8.0.jar
 ```
 :::
 :::{card} Windows
 ```powershell
-Invoke-WebRequest https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.7.0/crate-jdbc-standalone-2.7.0.jar -OutFile crate-jdbc-standalone-2.7.0.jar
+Invoke-WebRequest https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/2.8.0/crate-jdbc-standalone-2.8.0.jar -OutFile crate-jdbc-standalone-2.8.0.jar
 ```
 :::
 
@@ -124,7 +125,7 @@ Invoke-WebRequest https://repo1.maven.org/maven2/io/crate/crate-jdbc-standalone/
     <dependency>
         <groupId>io.crate</groupId>
         <artifactId>crate-jdbc</artifactId>
-        <version>2.7.0</version>
+        <version>2.8.0</version>
     </dependency>
 </dependencies>
 ```
@@ -136,7 +137,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation 'io.crate:crate-jdbc:2.7.0'
+    implementation 'io.crate:crate-jdbc:2.8.0'
 }
 ```
 
@@ -152,7 +153,7 @@ Create the file `example.java` including the synopsis code shared above.
 Invoke program. This example needs Java >= 25 ([JEP 512]),
 with earlier versions please use the full example.
 ```shell
-java -cp crate-jdbc-standalone-2.7.0.jar example.java
+java -cp crate-jdbc-standalone-2.8.0.jar example.java
 ```
 
 :::{rubric} Full example
