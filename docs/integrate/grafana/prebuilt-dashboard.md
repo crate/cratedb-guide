@@ -2,18 +2,6 @@
 
 # CrateDB Monitoring Dashboard
 
-:::{article-info}
----
-avatar: https://avatars.githubusercontent.com/u/218003?v=4
-avatar-link: https://github.com/hammerhead
-avatar-outline: muted
-author: Niklas Schmidtmer
-date: May 1, 2026
-read-time: 9 min read
-class-container: sd-p-2 sd-outline-muted sd-rounded-1
----
-:::
-
 This prebuilt Grafana dashboard provides detailed insights into your CrateDB clusters. Metrics can be used for activities such as operational monitoring, capacity planning, as well as incident analysis.
 
 You will get key infrastructure metrics (such as CPU and disk utilisation), as well as database-specific metrics. We will also demonstrate how to add any custom SQL-based metrics.
@@ -22,6 +10,13 @@ The currently support deployment methods for this monitoring setup are:
 
 - **CrateDB Cloud**: Clusters running in any CrateDB Cloud region
 - **Prometheus Node Exporter**: Self-managed clusters where CrateDB is running on a dedicated VM or bare-metal host.
+
+:::{toctree}
+:maxdepth: 1
+:hidden:
+
+Alerting <alerting>
+:::
 
 ## Dashboard Overview
 
@@ -54,7 +49,7 @@ The dashboard uses normalised labels (`cratedb_cluster` and `cratedb_node`) acro
 
 There are multiple exporters named `sql_exporter`. This dashboard uses the implementation from [https://github.com/burningalchemist/sql_exporter](https://github.com/burningalchemist/sql_exporter).
 
-To access your CrateDB Cloud cluster, it is a good idea to create a separate user with minimal permissions. The exporter only requires read-only access. To create a user, run these commands:
+To access your CrateDB Cloud cluster, it is a good idea to create a separate user with minimal permissions. Read-only access is sufficient for the exporter. To create a user, run these commands:
 
 ```sql
 CREATE USER sql_exporter WITH (password = '...');
@@ -180,6 +175,9 @@ jobs:
           cratedb: "postgresql://<CrateDB username>:<CrateDB password>@<CrateDB hostname>:5432/doc"
         labels:
           cratedb_cluster: "<Project ID>"
+
+collector_files:
+  - "*.collector.yml"
 ```
 
 Replace the following placeholders:
@@ -230,11 +228,11 @@ Ensure port 9100 is reachable on all CrateDB nodes from your Prometheus instance
 
 The JMX Exporter captures database-specific metrics and needs to be added to **all CrateDB nodes**. Please repeat the steps below for every node:
 
-1. Download the latest JAR file from https://repo1.maven.org/maven2/io/crate/crate-jmx-exporter/ (e.g. `crate-jmx-exporter-1.2.4.jar`).
+1. Download the latest JAR file from <https://repo1.maven.org/maven2/io/crate/crate-jmx-exporter/> (e.g. `crate-jmx-exporter-1.2.5.jar`).
 2. Add the line below to your `/etc/default/crate`. Adjust the path according to your download destination. `/usr/share/crate/` reflects the standard installation path for DEB and RPM packages.
 
    ```properties
-   CRATE_JAVA_OPTS="-javaagent:/usr/share/crate/crate-jmx-exporter-1.2.4.jar=8080"
+   CRATE_JAVA_OPTS="-javaagent:/usr/share/crate/crate-jmx-exporter-1.2.5.jar=8080"
    ```
 
 3. Restart the CrateDB service (`systemctl restart crate`).
@@ -297,6 +295,9 @@ jobs:
           cratedb: "postgresql://<CrateDB username>:<CrateDB password>@<CrateDB hostname>:5432/doc"
         labels:
           cratedb_cluster: "<CrateDB cluster name>"
+
+collector_files:
+  - "*.collector.yml"
 ```
 
 Replace the following placeholders:
